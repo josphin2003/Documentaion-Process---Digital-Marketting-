@@ -1,0 +1,1861 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <title>
+        TCP International Inc. | Digital Marketing Process &amp; Operations Manual
+    </title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet" />
+    <style>
+        :root {
+            --tcp-blue: #367fbd;
+            --tcp-red: #f0444d;
+            --navy: #101e32;
+            --navy2: #172a43;
+            --text: #f6f8fc;
+            --muted: #c4d0df;
+            --line: rgba(255, 255, 255, .16)
+        }
+
+        * {
+            box-sizing: border-box
+        }
+        
+
+        body {
+            margin: 0;
+            background: #eaf0f6;
+            font-family: Inter, Arial, sans-serif;
+            overflow: hidden;
+            color: #18263a
+        }
+
+        .topbar {
+            height: 82px;
+            background: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 clamp(18px, 4vw, 62px);
+            border-bottom: 1px solid #dce4ed;
+            position: relative;
+            z-index: 20
+        }
+
+        .brand-logo {
+            width: min(310px, 48vw);
+            max-height: 62px;
+            object-fit: contain;
+            object-position: left center
+        }
+
+        .menu-btn {
+            width: 48px;
+            height: 48px;
+            border: 0;
+            border-radius: 50%;
+            background: var(--tcp-blue);
+            color: #fff;
+            font-size: 18px;
+            box-shadow: 0 7px 18px #367fbd35
+        }
+
+        .menu-btn:hover {
+            background: #286da8
+        }
+
+        .deck {
+            height: calc(100vh - 154px);
+            display: flex;
+            position: relative
+        }
+
+        .stage {
+            position: relative;
+            flex: 1;
+            min-width: 0;
+            overflow: hidden;
+            background: var(--navy);
+            color: var(--text)
+        }
+
+        .stage:before {
+            content: "";
+            position: absolute;
+            right: 0;
+            top: 0;
+            height: 100%;
+            width: 27%;
+            background: var(--navy2);
+            border-left: 1px solid var(--line)
+        }
+
+        .stage:after {
+            content: "";
+            position: absolute;
+            right: 26.7%;
+            top: 0;
+            height: 100%;
+            width: 6px;
+            background: var(--tcp-red)
+        }
+
+        .slide {
+            display: none;
+            position: relative;
+            height: 100%;
+            padding: clamp(28px, 4.5vw, 66px) clamp(24px, 6vw, 86px);
+            overflow-y: auto;
+            z-index: 1
+        }
+
+        .slide.active {
+            display: flex;
+            flex-direction: column;
+            animation: fadeIn .25s ease
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: .55;
+                transform: translateY(5px)
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0)
+            }
+        }
+
+        .eyebrow {
+            color: #ff737b;
+            font-size: 11px;
+            font-weight: 850;
+            letter-spacing: .13em;
+            text-transform: uppercase;
+            margin-bottom: clamp(20px, 3.5vh, 40px)
+        }
+
+        h1 {
+            font-size: clamp(31px, 4vw, 56px);
+            font-weight: 850;
+            letter-spacing: -.045em;
+            line-height: 1.08;
+            margin: 0 0 15px;
+            max-width: 830px
+        }
+
+        .subtitle {
+            color: var(--muted);
+            font-size: clamp(14px, 1.35vw, 19px);
+            line-height: 1.55;
+            max-width: 820px;
+            margin: 0 0 25px
+        }
+
+        .tag {
+            display: inline-flex;
+            align-items: center;
+            width: max-content;
+            padding: 12px 22px;
+            background: var(--tcp-blue);
+            border-radius: 7px;
+            color: white;
+            font-size: 10px;
+            font-weight: 850;
+            letter-spacing: .1em
+        }
+
+        .cover-note {
+            margin-top: auto;
+            margin-bottom: 48px;
+            color: #d4deeb;
+            font-size: 13px;
+            max-width: 650px
+        }
+
+        .decor {
+            position: absolute;
+            z-index: -1;
+            background: var(--tcp-blue);
+            right: 7%;
+            top: 14%;
+            width: clamp(70px, 10vw, 125px);
+            aspect-ratio: 1
+        }
+
+        .decor-two {
+            top: auto;
+            bottom: 11%;
+            right: 13%;
+            width: clamp(115px, 17vw, 205px)
+        }
+
+        .closing-sub {
+            font-weight: 700;
+            color: #fff
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+            max-width: 930px
+        }
+
+        .content-card {
+            background: rgba(255, 255, 255, .065);
+            border: 1px solid var(--line);
+            border-left: 3px solid var(--tcp-red);
+            border-radius: 9px;
+            padding: 15px 17px;
+            min-width: 0
+        }
+
+        .content-card h3 {
+            font-size: 12px;
+            font-weight: 850;
+            letter-spacing: .055em;
+            color: #fff;
+            margin: 0 0 8px
+        }
+
+        .content-card p {
+            font-size: 13px;
+            line-height: 1.55;
+            color: #d2dce9;
+            margin: 0
+        }
+
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 10px;
+            max-width: 940px;
+            margin: 3px 0 18px
+        }
+
+        .step-card {
+            min-height: 65px;
+            padding: 13px;
+            background: rgba(54, 127, 189, .2);
+            border: 1px solid rgba(113, 174, 224, .4);
+            border-radius: 8px
+        }
+
+        .step-card span {
+            font-size: 11px;
+            font-weight: 850;
+            color: #fff;
+            letter-spacing: .05em
+        }
+
+        .step-card p {
+            font-size: 11px;
+            line-height: 1.4;
+            color: #cbd7e6;
+            margin: 5px 0 0
+        }
+
+        .note {
+            max-width: 930px;
+            margin-top: 15px;
+            padding: 13px 16px;
+            background: rgba(240, 68, 77, .09);
+            border: 1px solid rgba(240, 68, 77, .34);
+            border-radius: 8px
+        }
+
+        .note strong {
+            font-size: 9px;
+            letter-spacing: .12em;
+            color: #ff8288
+        }
+
+        .note p {
+            margin: 5px 0 0;
+            color: #d5dfeb;
+            font-size: 12px;
+            line-height: 1.5
+        }
+
+        .slide-footer {
+            position: absolute;
+            bottom: 15px;
+            left: clamp(24px, 6vw, 86px);
+            font-size: 9px;
+            font-weight: 800;
+            letter-spacing: .08em;
+            color: #9eafc4
+        }
+
+        .slide-footer span {
+            color: var(--tcp-red);
+            padding: 0 5px
+        }
+
+        .page-no {
+            position: absolute;
+            bottom: 14px;
+            right: 4.5%;
+            font-size: 12px;
+            font-weight: 850;
+            color: #d8e2ef
+        }
+
+        .side-panel {
+            width: 0;
+            flex: 0 0 auto;
+            overflow: hidden;
+            background: #fff;
+            border-left: 1px solid #dce4ed;
+            transition: width .25s ease
+        }
+
+        .side-panel.open {
+            width: 340px
+        }
+
+        .side-inner {
+            width: 340px;
+            height: 100%;
+            overflow-y: auto;
+            padding: 20px 17px
+        }
+
+        .side-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px
+        }
+
+        .side-head h2 {
+            font-size: 17px;
+            font-weight: 850;
+            margin: 0;
+            color: #192a40
+        }
+
+        .close-btn {
+            border: 0;
+            background: transparent;
+            color: #607187;
+            font-size: 20px
+        }
+
+        .group-label {
+            margin: 15px 8px 5px;
+            color: #8492a4;
+            font-size: 9px;
+            font-weight: 850;
+            letter-spacing: .12em;
+            text-transform: uppercase
+        }
+
+        .section-link {
+            width: 100%;
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            text-align: left;
+            border: 1px solid transparent;
+            border-bottom: 1px solid #edf0f4;
+            background: #fff;
+            color: #33445a;
+            padding: 9px 8px;
+            border-radius: 6px;
+            font-size: 12px
+        }
+
+        .section-link .num {
+            width: 23px;
+            flex: 0 0 23px;
+            color: var(--tcp-blue);
+            font-size: 10px;
+            font-weight: 900
+        }
+
+        .section-link.active {
+            background: #edf5fc;
+            border-color: #c6dcef;
+            color: #173d61;
+            font-weight: 800
+        }
+
+        .section-link.active .num {
+            color: var(--tcp-red)
+        }
+
+        .controls {
+            height: 72px;
+            background: #fff;
+            border-top: 1px solid #dce4ed;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 clamp(15px, 4vw, 58px)
+        }
+
+        .nav-btn {
+            min-width: 135px;
+            padding: 10px 18px;
+            border: 1px solid #bdc9d7;
+            border-radius: 30px;
+            background: #fff;
+            color: #293a50;
+            font-size: 12px;
+            font-weight: 800
+        }
+
+        .nav-btn.next {
+            background: var(--tcp-blue);
+            border-color: var(--tcp-blue);
+            color: #fff
+        }
+
+        .nav-btn:disabled {
+            opacity: .35;
+            cursor: not-allowed
+        }
+
+        .progress-wrap {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #607187;
+            font-size: 11px;
+            font-weight: 800
+        }
+
+        .progress {
+            width: min(24vw, 220px);
+            height: 5px;
+            background: #e3eaf1;
+            border-radius: 10px;
+            overflow: hidden
+        }
+
+        .progress-bar {
+            height: 100%;
+            width: 5%;
+            background: var(--tcp-red);
+            transition: width .2s
+        }
+
+        .count {
+            min-width: 48px;
+            text-align: center;
+            font-variant-numeric: tabular-nums
+        }
+
+        @media(max-width:850px) {
+            .topbar {
+                height: 72px
+            }
+
+            .brand-logo {
+                max-height: 52px
+            }
+
+            .deck {
+                height: calc(100vh - 140px)
+            }
+
+            .stage:before {
+                width: 17%
+            }
+
+            .stage:after {
+                right: 16.7%
+            }
+
+            .slide {
+                padding: 28px 24px 50px
+            }
+
+            .cards-grid {
+                grid-template-columns: 1fr
+            }
+
+            .steps-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr))
+            }
+
+            .side-panel.open {
+                position: absolute;
+                right: 0;
+                top: 0;
+                bottom: 0;
+                z-index: 10;
+                width: min(340px, 88vw);
+                box-shadow: -12px 0 28px #0003
+            }
+
+            .side-inner {
+                width: min(340px, 88vw)
+            }
+
+            .slide-footer {
+                left: 24px
+            }
+
+            .nav-btn {
+                min-width: 0;
+                padding: 9px 12px
+            }
+
+            .progress {
+                width: 16vw
+            }
+        }
+
+        @media(max-width:480px) {
+            .eyebrow {
+                font-size: 9px;
+                margin-bottom: 20px
+            }
+
+            h1 {
+                font-size: 31px
+            }
+
+            .subtitle {
+                font-size: 13px
+            }
+
+            .content-card {
+                padding: 12px
+            }
+
+            .content-card p {
+                font-size: 12px
+            }
+
+            .steps-grid {
+                gap: 7px
+            }
+
+            .step-card {
+                padding: 10px
+            }
+
+            .step-card span {
+                font-size: 10px
+            }
+
+            .step-card p {
+                font-size: 10px
+            }
+
+            .progress-wrap {
+                gap: 6px
+            }
+
+            .progress {
+                width: 13vw
+            }
+
+            .controls {
+                padding: 0 10px
+            }
+
+            .nav-btn {
+                font-size: 10px
+            }
+
+            .slide-footer {
+                font-size: 8px
+            }
+            
+        }
+    </style>
+</head>
+
+<body>
+    <header class="topbar">
+        <a aria-label="TCP International Inc." href="#">
+            <img alt="TCP International Inc. — People Process Technology" class="brand-logo"
+                src="data:image/webp;base64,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" />
+        </a>
+     
+        <button aria-expanded="false" aria-label="Open slide sections" class="menu-btn" id="menuBtn">
+            <i class="fa-solid fa-bars">
+            </i>
+        </button>
+    </header>
+    <main class="deck">
+        <div class="stage" id="stage">
+            <section class="slide active" data-section="Cover" data-title="Introduction">
+                <div class="eyebrow">
+                    TCP INTERNATIONAL INC. / DIGITAL MARKETING
+                </div>
+                <h1>
+                    PROCESS 
+                    <br />
+                    OPERATIONS
+                </h1>
+                <p class="subtitle">
+                    A practical overview of the team’s marketing workflow
+                </p>
+                <span class="tag">
+                    MANUAL V2.0
+                </span>
+                <p class="cover-note">
+                    Prepared by Digital Marketing Department &amp; Operations Team
+                </p>
+                <div class="decor decor-one">
+                </div>
+                <div class="decor decor-two">
+                </div>
+                <div class="slide-footer">
+                    TCP INTERNATIONAL INC.
+                    <span>
+                        /
+                    </span>
+                    DIGITAL MARKETING
+                </div>
+                <div class="page-no">
+                    01
+                </div>
+            </section>
+            <section class="slide" data-section="Overview" data-title="About This Manual">
+                <div class="eyebrow">
+                    01 / OVERVIEW
+                </div>
+                <h1>
+                    One operating framework.
+                    <br />
+                    One shared process.
+                </h1>
+                <p class="subtitle">
+                    The manual establishes a consistent way to plan, execute, manage and measure digital marketing.
+                </p>
+                <div class="cards-grid">
+                    <div class="content-card">
+                        <h3>
+                            STANDARDIZE
+                        </h3>
+                        <p>
+                            Create repeatable workflows and clear expectations for every team member.
+                        </p>
+                    </div>
+                    <div class="content-card">
+                        <h3>
+                            CONNECT
+                        </h3>
+                        <p>
+                            Coordinate marketing operations with executive sales leadership.
+                        </p>
+                    </div>
+                    <div class="content-card">
+                        <h3>
+                            MEASURE
+                        </h3>
+                        <p>
+                            Use accurate data, defined KPIs and regular reviews.
+                        </p>
+                    </div>
+                </div>
+                <div class="note">
+                    <strong>
+                        KEY POINT
+                    </strong>
+                    <p>
+                        The manual is designed to support: New employee and intern onboarding • Daily execution and
+                        campaign planning • Lead generation, CRM management and sales handover • Performance management
+                        and continuous improvement.
+                    </p>
+                </div>
+                <div class="slide-footer">
+                    TCP INTERNATIONAL INC.
+                    <span>
+                        /
+                    </span>
+                    DIGITAL MARKETING
+                </div>
+                <div class="page-no">
+                    02
+                </div>
+            </section>
+            <section class="slide" data-section="Overview" data-title="Business Role">
+                <div class="eyebrow">
+                    02 / BUSINESS ROLE
+                </div>
+                <h1>
+                    Digital marketing supports
+                    <br />
+                    measurable business growth.
+                </h1>
+                <p class="subtitle">
+                    TCP’s marketing operation connects global awareness with technical solution selling.
+                </p>
+                <div class="cards-grid">
+                    <div class="content-card">
+                        <h3>
+                            BUILD BRAND AUTHORITY
+                        </h3>
+                        <p>
+                            Communicate who TCP is, what it offers and the industries it serves.
+                        </p>
+                    </div>
+                    <div class="content-card">
+                        <h3>
+                            REACH DECISION-MAKERS
+                        </h3>
+                        <p>
+                            Identify relevant B2B prospects across engineering, manufacturing, healthcare, automotive
+                            and industrial technology.
+                        </p>
+                    </div>
+                    <div class="content-card">
+                        <h3>
+                            CREATE SALES PIPELINE
+                        </h3>
+                        <p>
+                            Generate qualified opportunities and provide Sales with useful prospect context.
+                        </p>
+                    </div>
+                </div>
+                <div class="note">
+                    <strong>
+                        KEY POINT
+                    </strong>
+                    <p>
+                        Core idea: Digital marketing is more than posting or sending emails. It is a connected business
+                        function that moves prospects toward a meaningful sales conversation.
+                    </p>
+                </div>
+                <div class="slide-footer">
+                    TCP INTERNATIONAL INC.
+                    <span>
+                        /
+                    </span>
+                    DIGITAL MARKETING
+                </div>
+                <div class="page-no">
+                    03
+                </div>
+            </section>
+            <section class="slide" data-section="Strategy" data-title="Objectives">
+                <div class="eyebrow">
+                    03 / OBJECTIVES
+                </div>
+                <h1>
+                    Seven objectives
+                    <br />
+                    guide the work.
+                </h1>
+                <p class="subtitle">
+                    Each activity should contribute to one or more measurable outcomes.
+                </p>
+                <div class="cards-grid">
+                    <div class="content-card">
+                        <h3>
+                            01 LEAD GENERATION
+                        </h3>
+                        <p>
+                            Relevant B2B leads from target industries and markets.
+                        </p>
+                    </div>
+                    <div class="content-card">
+                        <h3>
+                            02 BRAND AWARENESS
+                        </h3>
+                        <p>
+                            Visibility among relevant decision-makers.
+                        </p>
+                    </div>
+                    <div class="content-card">
+                        <h3>
+                            03 WEBSITE TRAFFIC
+                        </h3>
+                        <p>
+                            Attract relevant users to websites and landing pages.
+                        </p>
+                    </div>
+                    <div class="content-card">
+                        <h3>
+                            04 ENGAGEMENT
+                        </h3>
+                        <p>
+                            Encourage meaningful interaction across digital channels.
+                        </p>
+                    </div>
+                    <div class="content-card">
+                        <h3>
+                            05 LEAD NURTURING
+                        </h3>
+                        <p>
+                            Maintain communication with prospects not yet ready.
+                        </p>
+                    </div>
+                    <div class="content-card">
+                        <h3>
+                            06 SALES SUPPORT
+                        </h3>
+                        <p>
+                            Share qualified leads, history and follow-up context.
+                        </p>
+                    </div>
+                    <div class="content-card">
+                        <h3>
+                            07 DATA &amp; INSIGHTS
+                        </h3>
+                        <p>
+                            Understand which markets, content and channels perform.
+                        </p>
+                    </div>
+                </div>
+                <div class="slide-footer">
+                    TCP INTERNATIONAL INC.
+                    <span>
+                        /
+                    </span>
+                    DIGITAL MARKETING
+                </div>
+                <div class="page-no">
+                    04
+                </div>
+            </section>
+            <section class="slide" data-section="Strategy" data-title="Audience Strategy">
+                <div class="eyebrow">
+                    04 / AUDIENCE STRATEGY
+                </div>
+                <h1>
+                    Start with the right
+                    <br />
+                    company and person.
+                </h1>
+                <p class="subtitle">
+                    The ICP describes the organization. The buyer persona describes the individual within it.
+                </p>
+                <div class="cards-grid">
+                    <div class="content-card">
+                        <h3>
+                            IDEAL CUSTOMER PROFILE / COMPANY
+                        </h3>
+                        <p>
+                            Industry and geography • Company size and revenue range • Products, services and business
+                            model • Technology and market position • Potential requirement
+                        </p>
+                    </div>
+                    <div class="content-card">
+                        <h3>
+                            BUYER PERSONA / CONTACT
+                        </h3>
+                        <p>
+                            Job title, department and seniority • Responsibilities and decision authority • Business
+                            goals and challenges • Likely objections and information needs • Relevant channels and
+                            content
+                        </p>
+                    </div>
+                </div>
+                <div class="note">
+                    <strong>
+                        KEY POINT
+                    </strong>
+                    <p>
+                        Key planning question: Who are we trying to reach, and why would they be interested in TCP?
+                    </p>
+                </div>
+                <div class="slide-footer">
+                    TCP INTERNATIONAL INC.
+                    <span>
+                        /
+                    </span>
+                    DIGITAL MARKETING
+                </div>
+                <div class="page-no">
+                    05
+                </div>
+            </section>
+            <section class="slide" data-section="Strategy" data-title="Prospect Journey">
+                <div class="eyebrow">
+                    05 / PROSPECT JOURNEY
+                </div>
+                <h1>
+                    From awareness
+                    <br />
+                    to customer.
+                </h1>
+                <p class="subtitle">
+                    The funnel provides a shared view of how a prospect progresses.
+                </p>
+                <div class="steps-grid">
+                    <div class="step-card">
+                        <span>
+                            AWARENESS
+                        </span>
+                    </div>
+                    <div class="step-card">
+                        <span>
+                            INTEREST
+                        </span>
+                    </div>
+                    <div class="step-card">
+                        <span>
+                            ENGAGEMENT
+                        </span>
+                    </div>
+                    <div class="step-card">
+                        <span>
+                            LEAD
+                        </span>
+                    </div>
+                    <div class="step-card">
+                        <span>
+                            QUALIFICATION
+                        </span>
+                    </div>
+                    <div class="step-card">
+                        <span>
+                            MEETING
+                        </span>
+                    </div>
+                    <div class="step-card">
+                        <span>
+                            OPPORTUNITY
+                        </span>
+                    </div>
+                    <div class="step-card">
+                        <span>
+                            CUSTOMER
+                        </span>
+                    </div>
+                </div>
+                <div class="cards-grid">
+                </div>
+                <div class="slide-footer">
+                    TCP INTERNATIONAL INC.
+                    <span>
+                        /
+                    </span>
+                    DIGITAL MARKETING
+                </div>
+                <div class="page-no">
+                    06
+                </div>
+            </section>
+            <section class="slide" data-section="Channels" data-title="Channel Ecosystem">
+                <div class="eyebrow">
+                    06 / CHANNEL ECOSYSTEM
+                </div>
+                <h1>
+                    Use every channel
+                    <br />
+                    with a defined objective.
+                </h1>
+                <p class="subtitle">
+                    Channels work together; they should not operate as disconnected activities.
+                </p>
+                <div class="cards-grid">
+                    <div class="content-card">
+                        <h3>
+                            WEBSITE
+                        </h3>
+                        <p>
+                            Explain services, show proof and convert visits into enquiries.
+                        </p>
+                    </div>
+                    <div class="content-card">
+                        <h3>
+                            SEO
+                        </h3>
+                        <p>
+                            Improve visibility and attract relevant search traffic.
+                        </p>
+                    </div>
+                    <div class="content-card">
+                        <h3>
+                            LINKEDIN
+                        </h3>
+                        <p>
+                            B2B prospecting, thought leadership and industry networking.
+                        </p>
+                    </div>
+                    <div class="content-card">
+                        <h3>
+                            EMAIL
+                        </h3>
+                        <p>
+                            Outreach, follow-up, nurturing and event communication.
+                        </p>
+                    </div>
+                    <div class="content-card">
+                        <h3>
+                            SOCIAL &amp; CONTENT
+                        </h3>
+                        <p>
+                            Build awareness, distribute useful content and engage audiences.
+                        </p>
+                    </div>
+                    <div class="content-card">
+                        <h3>
+                            VIDEO &amp; EVENTS
+                        </h3>
+                        <p>
+                            Demonstrate capabilities and create in-person or digital touchpoints.
+                        </p>
+                    </div>
+                    <div class="content-card">
+                        <h3>
+                            CRM &amp; ANALYTICS
+                        </h3>
+                        <p>
+                            Manage relationships, track activity and understand performance.
+                        </p>
+                    </div>
+                </div>
+                <div class="slide-footer">
+                    TCP INTERNATIONAL INC.
+                    <span>
+                        /
+                    </span>
+                    DIGITAL MARKETING
+                </div>
+                <div class="page-no">
+                    07
+                </div>
+            </section>
+            <section class="slide" data-section="Channels" data-title="Digital Presence">
+                <div class="eyebrow">
+                    07 / DIGITAL PRESENCE
+                </div>
+                <h1>
+                    Make TCP easy to
+                    <br />
+                    understand and discover.
+                </h1>
+                <p class="subtitle">
+                    Build a useful digital foundation across website, search and content.
+                </p>
+                <div class="cards-grid">
+                    <div class="content-card">
+                        <h3>
+                            WEBSITE
+                        </h3>
+                        <p>
+                            Communicate company and services, industries served, portfolio and case studies, contact and
+                            conversion points. Monitor traffic, forms, landing pages, user behaviour and page
+                            performance.
+                        </p>
+                    </div>
+                    <div class="content-card">
+                        <h3>
+                            SEO
+                        </h3>
+                        <p>
+                            On-page: keywords, titles, meta descriptions, headings, content and internal links.
+                            Technical: speed, mobile usability, indexing, sitemap and technical errors. Off-page:
+                            backlinks, industry references and digital PR.
+                        </p>
+                    </div>
+                    <div class="content-card">
+                        <h3>
+                            CONTENT
+                        </h3>
+                        <p>
+                            Answer the question: “Why should our target customer care about TCP?” Keep content relevant
+                            to the audience, aligned to a clear objective and distributed through appropriate channels.
+                        </p>
+                    </div>
+                </div>
+                <div class="slide-footer">
+                    TCP INTERNATIONAL INC.
+                    <span>
+                        /
+                    </span>
+                    DIGITAL MARKETING
+                </div>
+                <div class="page-no">
+                    08
+                </div>
+            </section>
+            <section class="slide" data-section="Channels" data-title="Engagement Channels">
+                <div class="eyebrow">
+                    08 / ENGAGEMENT CHANNELS
+                </div>
+                <h1>
+                    Build relationships through
+                    <br />
+                    useful communication.
+                </h1>
+                <p class="subtitle">
+                    Coordinate social and email activity with consistent messaging and follow-up.
+                </p>
+                <div class="cards-grid">
+                    <div class="content-card">
+                        <h3>
+                            LINKEDIN &amp; SOCIAL
+                        </h3>
+                        <p>
+                            Manage company and leadership profiles • Publish educational content and industry insights •
+                            Share projects, case studies and videos • Build connections and engage prospects • Maintain
+                            a content calendar with objective, audience, format, CTA and date
+                        </p>
+                    </div>
+                    <div class="content-card">
+                        <h3>
+                            EMAIL MARKETING
+                        </h3>
+                        <p>
+                            Cold outreach and lead generation • Follow-up and lead nurturing • Newsletters and event
+                            outreach • Product/service communication • Track delivery, opens, clicks and replies • Sync
+                            engagement context to Zoho CRM
+                        </p>
+                    </div>
+                </div>
+                <div class="slide-footer">
+                    TCP INTERNATIONAL INC.
+                    <span>
+                        /
+                    </span>
+                    DIGITAL MARKETING
+                </div>
+                <div class="page-no">
+                    09
+                </div>
+            </section>
+            <section class="slide" data-section="Lead Operations" data-title="Lead Generation">
+                <div class="eyebrow">
+                    09 / LEAD GENERATION
+                </div>
+                <h1>
+                    A targeted, multi-channel
+                    <br />
+                    workflow.
+                </h1>
+                <p class="subtitle">
+                    The goal is relevant prospects—not simply a large contact database.
+                </p>
+                <div class="steps-grid">
+                    <div class="step-card">
+                        <span>
+                            TARGET
+                        </span>
+                        <p>
+                            Define industry, geography and company profile.
+                        </p>
+                    </div>
+                    <div class="step-card">
+                        <span>
+                            RESEARCH
+                        </span>
+                        <p>
+                            Find relevant companies and decision-makers.
+                        </p>
+                    </div>
+                    <div class="step-card">
+                        <span>
+                            ENRICH
+                        </span>
+                        <p>
+                            Collect contact and company information.
+                        </p>
+                    </div>
+                    <div class="step-card">
+                        <span>
+                            VERIFY
+                        </span>
+                        <p>
+                            Check data quality and email validity.
+                        </p>
+                    </div>
+                    <div class="step-card">
+                        <span>
+                            OUTREACH
+                        </span>
+                        <p>
+                            Coordinate email and LinkedIn communication.
+                        </p>
+                    </div>
+                    <div class="step-card">
+                        <span>
+                            QUALIFY
+                        </span>
+                        <p>
+                            Assess fit, need, timing and engagement.
+                        </p>
+                    </div>
+                    <div class="step-card">
+                        <span>
+                            HAND OVER
+                        </span>
+                        <p>
+                            Transfer qualified leads with context to Sales.
+                        </p>
+                    </div>
+                </div>
+                <div class="cards-grid">
+                </div>
+                <div class="slide-footer">
+                    TCP INTERNATIONAL INC.
+                    <span>
+                        /
+                    </span>
+                    DIGITAL MARKETING
+                </div>
+                <div class="page-no">
+                    10
+                </div>
+            </section>
+            <section class="slide" data-section="Lead Operations" data-title="Lead Quality">
+                <div class="eyebrow">
+                    10 / LEAD QUALITY
+                </div>
+                <h1>
+                    Reliable data is the
+                    <br />
+                    foundation of outreach.
+                </h1>
+                <p class="subtitle">
+                    Use accurate, sourced, verified and clearly classified lead records.
+                </p>
+                <div class="cards-grid">
+                    <div class="content-card">
+                        <h3>
+                            RESEARCH
+                        </h3>
+                        <p>
+                            Identify target accounts and contacts using approved sources. Capture company, website,
+                            country, industry, name, role and relevant profile details.
+                        </p>
+                    </div>
+                    <div class="content-card">
+                        <h3>
+                            VERIFY
+                        </h3>
+                        <p>
+                            Enrich contact details, validate email addresses, remove duplicates and reject incomplete or
+                            invalid records.
+                        </p>
+                    </div>
+                    <div class="content-card">
+                        <h3>
+                            QUALIFY
+                        </h3>
+                        <p>
+                            Evaluate company relevance, decision-maker authority, active technical need, timing and
+                            engagement before sales handover.
+                        </p>
+                    </div>
+                </div>
+                <div class="slide-footer">
+                    TCP INTERNATIONAL INC.
+                    <span>
+                        /
+                    </span>
+                    DIGITAL MARKETING
+                </div>
+                <div class="page-no">
+                    11
+                </div>
+            </section>
+            <section class="slide" data-section="Lead Operations" data-title="CRM &amp; Lead Status">
+                <div class="eyebrow">
+                    11 / CRM &amp; LEAD STATUS
+                </div>
+                <h1>
+                    Zoho CRM is the central
+                    <br />
+                    record for lead management.
+                </h1>
+                <p class="subtitle">
+                    Maintain a consistent view of lead status, ownership and next actions.
+                </p>
+                <div class="steps-grid">
+                    <div class="step-card">
+                        <span>
+                            NEW
+                        </span>
+                        <p>
+                            Verified record
+                        </p>
+                    </div>
+                    <div class="step-card">
+                        <span>
+                            ENGAGED
+                        </span>
+                        <p>
+                            Interaction recorded
+                        </p>
+                    </div>
+                    <div class="step-card">
+                        <span>
+                            QUALIFIED
+                        </span>
+                        <p>
+                            MQL criteria met
+                        </p>
+                    </div>
+                    <div class="step-card">
+                        <span>
+                            SALES
+                        </span>
+                        <p>
+                            Owner assigned
+                        </p>
+                    </div>
+                    <div class="step-card">
+                        <span>
+                            FOLLOW-UP
+                        </span>
+                        <p>
+                            Next action tracked
+                        </p>
+                    </div>
+                </div>
+                <div class="cards-grid">
+                </div>
+                <div class="note">
+                    <strong>
+                        KEY POINT
+                    </strong>
+                    <p>
+                        Record the source, campaign and relevant contact details. Maintain accurate status, ownership
+                        and follow-up dates. Check for duplicates and keep notes and engagement history current.
+                    </p>
+                </div>
+                <div class="slide-footer">
+                    TCP INTERNATIONAL INC.
+                    <span>
+                        /
+                    </span>
+                    DIGITAL MARKETING
+                </div>
+                <div class="page-no">
+                    12
+                </div>
+            </section>
+            <section class="slide" data-section="Lead Operations" data-title="Sales Alignment">
+                <div class="eyebrow">
+                    12 / SALES ALIGNMENT
+                </div>
+                <h1>
+                    Give Sales the context
+                    <br />
+                    needed to act.
+                </h1>
+                <p class="subtitle">
+                    A handover should make the prospect, requirement and next step clear.
+                </p>
+                <div class="cards-grid">
+                    <div class="content-card">
+                        <h3>
+                            HANDOVER CHECK
+                        </h3>
+                        <p>
+                            Company matches the ICP • Decision-maker identified • Contact details verified • Active or
+                            upcoming technical need understood • Timeline and trigger event recorded • Zoho CRM status
+                            updated to Qualified – MQL
+                        </p>
+                    </div>
+                    <div class="content-card">
+                        <h3>
+                            HANDOVER PACKAGE
+                        </h3>
+                        <p>
+                            Reassign lead owner in Zoho CRM • Attach a one-page handover brief • Include company
+                            background and technical requirement • Note event or project timing • Confirm discovery
+                            meeting date/time
+                        </p>
+                    </div>
+                </div>
+                <div class="note">
+                    <strong>
+                        KEY POINT
+                    </strong>
+                    <p>
+                        The manual identifies Jonathan Cairns and Taj Rowland as executive sales leads.
+                    </p>
+                </div>
+                <div class="slide-footer">
+                    TCP INTERNATIONAL INC.
+                    <span>
+                        /
+                    </span>
+                    DIGITAL MARKETING
+                </div>
+                <div class="page-no">
+                    13
+                </div>
+            </section>
+            <section class="slide" data-section="Campaigns" data-title="Campaign Execution">
+                <div class="eyebrow">
+                    13 / CAMPAIGN EXECUTION
+                </div>
+                <h1>
+                    Plan. Create. Review.
+                    <br />
+                    Launch. Learn.
+                </h1>
+                <p class="subtitle">
+                    A repeatable campaign workflow from objective setting through reporting.
+                </p>
+                <div class="steps-grid">
+                    <div class="step-card">
+                        <span>
+                            PLAN
+                        </span>
+                        <p>
+                            Objective, audience, market, message and KPI
+                        </p>
+                    </div>
+                    <div class="step-card">
+                        <span>
+                            CREATE
+                        </span>
+                        <p>
+                            Copy, design, video and campaign assets
+                        </p>
+                    </div>
+                    <div class="step-card">
+                        <span>
+                            REVIEW
+                        </span>
+                        <p>
+                            Brand approval, data checks, links and CTA
+                        </p>
+                    </div>
+                    <div class="step-card">
+                        <span>
+                            PUBLISH
+                        </span>
+                        <p>
+                            Schedule, send or publish through selected channel
+                        </p>
+                    </div>
+                    <div class="step-card">
+                        <span>
+                            MONITOR
+                        </span>
+                        <p>
+                            Track engagement, replies and technical issues
+                        </p>
+                    </div>
+                    <div class="step-card">
+                        <span>
+                            REPORT
+                        </span>
+                        <p>
+                            Record results and identify improvements
+                        </p>
+                    </div>
+                </div>
+                <div class="cards-grid">
+                </div>
+                <div class="slide-footer">
+                    TCP INTERNATIONAL INC.
+                    <span>
+                        /
+                    </span>
+                    DIGITAL MARKETING
+                </div>
+                <div class="page-no">
+                    14
+                </div>
+            </section>
+            <section class="slide" data-section="Campaigns" data-title="Trade Show Marketing">
+                <div class="eyebrow">
+                    14 / TRADE SHOW MARKETING
+                </div>
+                <h1>
+                    Turn event activity into
+                    <br />
+                    a managed lead journey.
+                </h1>
+                <p class="subtitle">
+                    Coordinate pre-show preparation, onsite context and rapid post-show follow-up.
+                </p>
+                <div class="cards-grid">
+                    <div class="content-card">
+                        <h3>
+                            BEFORE THE EVENT
+                        </h3>
+                        <p>
+                            Review exhibitor directory • Research and verify contacts • Group by hall and booth • Run
+                            pre-show outreach • Aim to book onsite meetings
+                        </p>
+                    </div>
+                    <div class="content-card">
+                        <h3>
+                            DURING THE EVENT
+                        </h3>
+                        <p>
+                            Capture relevant contacts • Record company and role • Note requirements and discussions •
+                            Keep event context with each lead
+                        </p>
+                    </div>
+                    <div class="content-card">
+                        <h3>
+                            AFTER THE EVENT
+                        </h3>
+                        <p>
+                            Clean and segment event data • Enrich and verify contacts • Follow up promptly • Update Zoho
+                            CRM • Route qualified leads to Sales
+                        </p>
+                    </div>
+                </div>
+                <div class="slide-footer">
+                    TCP INTERNATIONAL INC.
+                    <span>
+                        /
+                    </span>
+                    DIGITAL MARKETING
+                </div>
+                <div class="page-no">
+                    15
+                </div>
+            </section>
+            <section class="slide" data-section="Measurement" data-title="Measurement">
+                <div class="eyebrow">
+                    15 / MEASUREMENT
+                </div>
+                <h1>
+                    Measure activity, quality
+                    <br />
+                    and business outcomes.
+                </h1>
+                <p class="subtitle">
+                    Use an operating rhythm to review progress and decide what to improve.
+                </p>
+                <div class="cards-grid">
+                    <div class="content-card">
+                        <h3>
+                            ACTIVITY
+                        </h3>
+                        <p>
+                            Leads researched • Leads verified • Emails sent • Follow-ups completed • Content published
+                        </p>
+                    </div>
+                    <div class="content-card">
+                        <h3>
+                            QUALITY
+                        </h3>
+                        <p>
+                            Lead relevance • Data accuracy • Email deliverability • Response rate • Positive response
+                            rate
+                        </p>
+                    </div>
+                    <div class="content-card">
+                        <h3>
+                            BUSINESS OUTCOME
+                        </h3>
+                        <p>
+                            Qualified leads • Meetings • Opportunities • Pipeline • Customers
+                        </p>
+                    </div>
+                </div>
+                <div class="note">
+                    <strong>
+                        KEY POINT
+                    </strong>
+                    <p>
+                        Operating rhythm — DAILY: Execute tasks and maintain records. WEEKLY: Review progress, campaigns
+                        and priorities. MONTHLY: Review KPIs, issues and next-month plan.
+                    </p>
+                </div>
+                <div class="slide-footer">
+                    TCP INTERNATIONAL INC.
+                    <span>
+                        /
+                    </span>
+                    DIGITAL MARKETING
+                </div>
+                <div class="page-no">
+                    16
+                </div>
+            </section>
+            <section class="slide" data-section="People &amp; Tools" data-title="People &amp; Tools">
+                <div class="eyebrow">
+                    16 / PEOPLE &amp; TOOLS
+                </div>
+                <h1>
+                    Clear ownership makes
+                    <br />
+                    the process repeatable.
+                </h1>
+                <p class="subtitle">
+                    Each role contributes to a coordinated marketing and sales operation.
+                </p>
+                <div class="cards-grid">
+                    <div class="content-card">
+                        <h3>
+                            DIGITAL MARKETING HEAD
+                        </h3>
+                        <p>
+                            Strategy, budget, team KPIs, campaign planning, CRM architecture and executive reporting.
+                        </p>
+                    </div>
+                    <div class="content-card">
+                        <h3>
+                            EXECUTIVE SALES LEADS
+                        </h3>
+                        <p>
+                            Handle qualified lead handovers, discovery calls, technical scoping and proposals.
+                        </p>
+                    </div>
+                    <div class="content-card">
+                        <h3>
+                            LEAD GENERATION EXECUTIVE
+                        </h3>
+                        <p>
+                            Research, enrichment, verification, segmentation, outreach and CRM updates.
+                        </p>
+                    </div>
+                    <div class="content-card">
+                        <h3>
+                            CONTENT COORDINATOR
+                        </h3>
+                        <p>
+                            Content calendar, research, copywriting, social posts and content reporting.
+                        </p>
+                    </div>
+                    <div class="content-card">
+                        <h3>
+                            DESIGN / VIDEO SUPPORT
+                        </h3>
+                        <p>
+                            Creatives, video editing, thumbnails, campaign assets and promotional materials.
+                        </p>
+                    </div>
+                    <div class="content-card">
+                        <h3>
+                            CRM / MARKETING OPERATIONS
+                        </h3>
+                        <p>
+                            Data hygiene, segmentation, tracking, automation, workflows and reporting.
+                        </p>
+                    </div>
+                </div>
+                <div class="note">
+                    <strong>
+                        KEY POINT
+                    </strong>
+                    <p>
+                        Core tools named in the manual: LinkedIn Sales Navigator • SignalHire • SendGrid • Zoho CRM •
+                        EmailVerify.io • ClickUp • Zoho Analytics
+                    </p>
+                </div>
+                <div class="slide-footer">
+                    TCP INTERNATIONAL INC.
+                    <span>
+                        /
+                    </span>
+                    DIGITAL MARKETING
+                </div>
+                <div class="page-no">
+                    17
+                </div>
+            </section>
+            <section class="slide" data-section="People &amp; Tools" data-title="Operational Discipline">
+                <div class="eyebrow">
+                    17 / OPERATIONAL DISCIPLINE
+                </div>
+                <h1>
+                    Protect data. Follow SOPs.
+                    <br />
+                    Improve continuously.
+                </h1>
+                <p class="subtitle">
+                    Consistent operating standards protect data quality and make work repeatable.
+                </p>
+                <div class="cards-grid">
+                    <div class="content-card">
+                        <h3>
+                            DATA &amp; COMPLIANCE
+                        </h3>
+                        <p>
+                            Avoid duplicate records • Verify contact information • Record every lead source • Maintain
+                            opt-out records • Protect prospect information • Follow applicable privacy and email rules
+                        </p>
+                    </div>
+                    <div class="content-card">
+                        <h3>
+                            15 CORE SOPs
+                        </h3>
+                        <p>
+                            Lead research • Data collection • Email verification • CRM entry • Cold email • Follow-up •
+                            LinkedIn outreach • Website enquiries • Content • Social publishing • Trade show leads •
+                            Qualification • Handover • Reporting • Monthly review
+                        </p>
+                    </div>
+                    <div class="content-card">
+                        <h3>
+                            ONBOARDING
+                        </h3>
+                        <p>
+                            Company introduction → Fundamentals → Target audience → Tools → Processes → Supervised
+                            practice → Independent execution → Performance review
+                        </p>
+                    </div>
+                </div>
+                <div class="slide-footer">
+                    TCP INTERNATIONAL INC.
+                    <span>
+                        /
+                    </span>
+                    DIGITAL MARKETING
+                </div>
+                <div class="page-no">
+                    18
+                </div>
+            </section>
+            <section class="slide" data-section="Measurement" data-title="Team Standards">
+                <div class="eyebrow">
+                    18 / TEAM STANDARDS
+                </div>
+                <h1>
+                    Make every campaign measurable—and
+                    <br />
+                    every learning reusable.
+                </h1>
+                <p class="subtitle">
+                    Use shared standards to improve quality, accountability and learning.
+                </p>
+                <div class="cards-grid">
+                    <div class="content-card">
+                        <h3>
+                            TEAM STANDARDS
+                        </h3>
+                        <p>
+                            Every campaign has a clear objective. • Every lead has a source, status and next action. •
+                            CRM data stays accurate and up to date. • Verify campaign data, content and links before
+                            launch. • Share relevant information between Marketing and Sales. • Evaluate outcomes—not
+                            activity volume alone.
+                        </p>
+                    </div>
+                    <div class="content-card">
+                        <h3>
+                            CONTINUOUS IMPROVEMENT
+                        </h3>
+                        <p>
+                            PLAN → EXECUTE → MEASURE → ANALYZE → IMPROVE → REPEAT. Review campaign performance, audience
+                            response, tools, SEO, content, website behaviour, lead quality and Sales feedback.
+                        </p>
+                    </div>
+                </div>
+                <div class="slide-footer">
+                    TCP INTERNATIONAL INC.
+                    <span>
+                        /
+                    </span>
+                    DIGITAL MARKETING
+                </div>
+                <div class="page-no">
+                    19
+                </div>
+            </section>
+            <section class="slide" data-section="Closing" data-title="Closing">
+                <div class="eyebrow">
+                    TCP INTERNATIONAL INC.
+                </div>
+                <h1>
+                    A structured team.
+                    <br />
+                    A measurable process.
+                </h1>
+                <p class="subtitle closing-sub">
+                    PLAN → EXECUTE → MEASURE → ANALYZE → IMPROVE
+                </p>
+                <span class="tag">
+                    DIGITAL MARKETING TEAM
+                </span>
+                <p class="cover-note">
+                    Process &amp; Operations Manual
+                </p>
+                <div class="decor decor-one">
+                </div>
+                <div class="decor decor-two">
+                </div>
+                <div class="slide-footer">
+                    TCP INTERNATIONAL INC.
+                    <span>
+                        /
+                    </span>
+                    DIGITAL MARKETING
+                </div>
+                <div class="page-no">
+                    20
+                </div>
+            </section>
+        </div>
+        <aside aria-label="Slide navigation" class="side-panel" id="sidePanel">
+            <div class="side-inner">
+                <div class="side-head">
+                    <h2>
+                        Slide contents
+                    </h2>
+                    <button aria-label="Close menu" class="close-btn" id="closeBtn">
+                        <i class="fa-solid fa-xmark">
+                        </i>
+                    </button>
+                </div>
+                <div id="sectionList">
+                </div>
+            </div>
+        </aside>
+    </main>
+    <footer class="controls">
+        <button class="nav-btn" disabled="" id="prevBtn">
+            <i class="fa-solid fa-arrow-left me-2">
+            </i>
+            Previous
+        </button>
+        <div class="progress-wrap">
+            <span class="count" id="count">
+                01 / 20
+            </span>
+            <div class="progress">
+                <div class="progress-bar" id="progressBar">
+                </div>
+            </div>
+        </div>
+        <button class="nav-btn next" id="nextBtn">
+            Next
+            <i class="fa-solid fa-arrow-right ms-2">
+            </i>
+        </button>
+
+        
+    </footer>
+    <script>
+        (() => {
+            const slides = [...document.querySelectorAll('.slide')], list = document.getElementById('sectionList');
+            const prev = document.getElementById('prevBtn'), next = document.getElementById('nextBtn');
+            const panel = document.getElementById('sidePanel'), menu = document.getElementById('menuBtn');
+            const count = document.getElementById('count'), bar = document.getElementById('progressBar');
+            let current = 0, lastGroup = '';
+            slides.forEach((slide, i) => {
+                const group = slide.dataset.section;
+                if (group !== lastGroup) { const label = document.createElement('div'); label.className = 'group-label'; label.textContent = group; list.appendChild(label); lastGroup = group; }
+                const b = document.createElement('button'); b.className = 'section-link' + (i === 0 ? ' active' : '');
+                b.innerHTML = '<span class="num">' + String(i + 1).padStart(2, '0') + '</span><span>' + slide.dataset.title + '</span>';
+                b.addEventListener('click', () => { show(i); closeMenu(); }); list.appendChild(b);
+            });
+            const links = [...list.querySelectorAll('.section-link')];
+            function show(i) {
+                current = Math.max(0, Math.min(i, slides.length - 1));
+                slides.forEach((s, n) => s.classList.toggle('active', n === current));
+                links.forEach((b, n) => b.classList.toggle('active', n === current));
+                prev.disabled = current === 0; next.disabled = current === slides.length - 1;
+                next.innerHTML = current === slides.length - 1 ? 'Finish <i class="fa-solid fa-check ms-2"></i>' : 'Next <i class="fa-solid fa-arrow-right ms-2"></i>';
+                count.textContent = String(current + 1).padStart(2, '0') + ' / ' + String(slides.length).padStart(2, '0');
+                bar.style.width = ((current + 1) / slides.length * 100) + '%';
+            }
+            function openMenu() { panel.classList.add('open'); menu.setAttribute('aria-expanded', 'true'); menu.innerHTML = '<i class="fa-solid fa-xmark"></i>'; }
+            function closeMenu() { panel.classList.remove('open'); menu.setAttribute('aria-expanded', 'false'); menu.innerHTML = '<i class="fa-solid fa-bars"></i>'; }
+            menu.addEventListener('click', () => panel.classList.contains('open') ? closeMenu() : openMenu());
+            document.getElementById('closeBtn').addEventListener('click', closeMenu);
+            prev.addEventListener('click', () => show(current - 1)); next.addEventListener('click', () => show(current + 1));
+            document.addEventListener('keydown', e => { if (e.key === 'ArrowRight') show(current + 1); if (e.key === 'ArrowLeft') show(current - 1); if (e.key === 'Escape') closeMenu(); });
+            show(0);
+        })();
+    </script>
+</body>
+
+</html>
